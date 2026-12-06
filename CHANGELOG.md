@@ -8,7 +8,7 @@ Documentação e gestão para a defesa de 07/12, e um ajuste na tela inicial.
 
 ### Adicionado
 
-- **Comando `dados_demo` e workflow manual "Dados da demo"**: montam a barbearia da defesa (horário, 3 barbeiros, 8 serviços, contas de demonstração com senha vinda do secret `DEMO_SENHA`, histórico e agenda do dia). Rodar de novo não duplica nada.
+- **Comando `dados_demo` e workflow manual "Dados da demo"**: montam a barbearia da defesa (horário, 3 barbeiros, 8 serviços, contas de demonstração com senha vinda do secret `DEMO_SENHA`, histórico e agenda do dia). Rodar de novo não duplica nada. É ferramenta de preparação, fora da cobertura e da suíte de testes.
 - **Aceite (A11), lições (A12) e registro de mudanças (A10)** (#40), em `docs/gestao/README.md` e no kit: checklist de aceite conferido em 06/12 com evidências (um teste por *Must*, 318 testes e 98,51%, produção no ar, releases, handover), novas lições L07 (uso de IA nos testes) e L08 (troca de nome tardia) e as mudanças M05 a M12, incluindo a numeração do RF19 da M02. Dono: Lucas.
 - **Roteiro de retomada** (#39), em `docs/retomada.md`: o que ler e em que ordem, como subir o sistema no primeiro dia, onde mexer em cada coisa, como uma mudança chega em produção, acessos a passar, pendências e checklist de quem assume. Dono: Matheus.
 - **Banco de perguntas do ensaio cruzado** (#42), em `docs/entregas/ensaio-cruzado.md`: roteiro de 60 min e perguntas por critério (C1 a C8), com resposta curta, onde está a evidência e as referências (autor e obra).
