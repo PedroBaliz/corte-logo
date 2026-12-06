@@ -20,9 +20,9 @@
 | 3 | Processo e requisitos | 2 min 30 | Matheus | C2 | BPMN to-be (`docs/bpmn/`), histórias com critérios de aceitação nas issues, backlog MoSCoW no GitHub Projects e **mudanças de escopo com ADR** (RF11 retirado; RF19 e RF20 novos). **Abrir a ADR 0006** ao falar do RF11: é a prova de que a mudança foi registrada com o motivo |
 | 4 | Projeto do sistema | 2 min | Matheus | C3 | Arquitetura e UML (`docs/arquitetura/`), modelo de dados, protótipo no Figma (`docs/prototipo/`). **Citar as ADRs de arquitetura** junto de cada escolha: 0001 (Django), 0002 (Vercel), 0004 (trava contra reserva dupla) e 0005 (regras em `services.py`) |
 | 5 | **Demo ao vivo** | 4 min | Pedro | C4 | Roteiro da demo abaixo. Abrir dizendo "esta é a v1.1.0, a 7ª release" |
-| 6 | Qualidade | 2 min | Pedro | C5 | CI verde no PR, **318 testes, 98,5% de cobertura**, os 3 testes de concorrência, o teste instável achado e corrigido (#75), **como o Claude (IA) ajudou nos testes** e os testes de interface com dados extremos (v1.1.0). Fala completa abaixo |
+| 6 | Qualidade | 2 min | Pedro | C5 | CI verde no PR, **318 testes, 98,5% de cobertura**, os 3 testes de concorrência, o teste instável achado e corrigido (#75), **como o Claude (IA) ajudou nos testes** e os testes de interface com dados extremos (v1.1.0) |
 | 7 | Gestão | 2 min | Lucas | C6 | Kit A01–A12, caminho crítico, riscos com dono, EVM, Kanban ligado aos PRs e registro de mudanças (A10) |
-| 8 | Encerramento | 1 min | Matheus | C7 | Como outra pessoa assume o projeto: README e [roteiro de retomada](../retomada.md) (#39); aceite e uma lição aprendida (#40); frase final. Fala completa abaixo |
+| 8 | Encerramento | 1 min | Matheus | C7 | Como outra pessoa assume o projeto: README e [roteiro de retomada](../retomada.md) (#39); aceite e uma lição aprendida (#40); frase final |
 | | **Total** | **17 min 30** | | | Sobram 2 min 30 de folga até os 20 |
 
 **Releases e ADRs não ficam para o final** (ajuste de 04/12): cada ADR aparece junto da decisão que registra (blocos 3 e 4) e as releases aparecem na rastreabilidade e na demo (blocos 2 e 5). O C7 continua coberto, e o encerramento fica curto.
@@ -56,35 +56,6 @@ A demo usa a **v1.1.0**, com a identidade Corte Logo. As telas mudaram em relaç
 
 **Plano B (risco R5):** o Bootstrap, a fonte e o CSS são servidos pelo próprio site, sem CDN, então a demo local funciona mesmo sem internet externa. Se a Vercel falhar, rodar local (`python src/manage.py runserver`, PostgreSQL local com dados de demonstração preparados antes). **Não haverá vídeo** (decisão de 02/12): a apresentação é ao vivo na sala, e o plano B é a demo local, **ensaiada na véspera** no notebook que vai para a sala.
 
-## Fala do bloco 6 · Qualidade (2 min, Pedro)
-
-**Abas abertas antes:** um PR com o CI verde (ex.: #105), o log do `pytest` no Actions (318 passed e a cobertura) e o PR #75.
-
-| Tempo | Tela | O que dizer |
-|---|---|---|
-| 0:00–0:20 | PR com o CI verde | "Nenhum código entra na `main` sem o CI verde. A cada PR, o GitHub Actions roda o lint, confere se falta migration, roda todos os testes contra **PostgreSQL**, o mesmo banco de produção, e passa o GitGuardian, que procura senha vazada" |
-| 0:20–0:40 | Log do pytest | "São **318 testes** e **98,5% de cobertura**. O RNF04 pedia 60%, e o CI falha abaixo disso. Passamos muito do piso porque **cada critério de aceitação das issues virou pelo menos um teste**" |
-| 0:40–1:00 | (fala) | "Os mais importantes são os de **concorrência**: três testes com duas threads reais ao mesmo tempo (dois clientes, barbeiro contra cliente, bloqueio contra agendamento). Sem a trava, o primeiro gravou **dois** agendamentos no mesmo horário; com a trava, um grava e o outro é recusado. É a prova de que a ADR 0004 funciona" |
-| 1:00–1:15 | PR #75 | "Os testes também acharam defeito: um teste dos avisos passava 2 vezes em 5. No Windows, o relógio tem resolução de cerca de 15 ms e dois eventos empatavam na ordenação. Corrigimos ordenando pelo horário do atendimento" |
-| 1:15–1:45 | (fala) | "Usamos o **Claude**, um assistente de IA para programação, e ele deixou essa parte bem mais fácil. Ele transformava cada critério de aceitação (Dado/Quando/Então) num rascunho de teste e sugeria os casos de borda: horário no passado, serviço inativo, conflito. Montou o teste de concorrência com threads, que é trabalhoso de configurar, e rodava a suíte e o lint antes de cada PR. No teste instável, ele repetiu o teste até achar o padrão e chegou na causa do relógio. **Mas a responsabilidade é nossa**: todo teste foi conferido, o CI decide o merge, e para provar que o teste de concorrência vale, tiramos a trava e vimos ele falhar. Os commits em que ele ajudou estão marcados como coautoria no histórico" |
-| 1:45–2:00 | (fala) | "Na v1.1.0, testamos as telas com **dados extremos** (nome longo, lista vazia, dia cheio), e um teste garante que **nenhuma página carrega arquivo de fora**: é o que permite a demo local se a Vercel cair" |
-
-**Passagem:** "Isso é a qualidade do código. Agora o Lucas mostra como a gente geriu o projeto."
-
-**Se faltar tempo:** corte os dados extremos (1:45–2:00). A concorrência e o Claude ficam.
-
-## Fala do bloco 8 · Encerramento (1 min, Matheus)
-
-**Abas abertas antes:** o README, o `docs/retomada.md` e o checklist de aceite (A11) em `docs/gestao/README.md`.
-
-| Tempo | Tela | O que dizer |
-|---|---|---|
-| 0:00–0:20 | README e `docs/retomada.md` | "Se outra pessoa assumir amanhã, ela começa pelo README e pelo **roteiro de retomada**: o que ler, como subir o sistema no primeiro dia, onde mexer em cada coisa, os acessos e o que ficou pendente. As decisões estão nas 8 ADRs" |
-| 0:20–0:40 | Checklist de aceite (A11) | "No aceite, conferimos os 11 *Must*, cada um com o seu teste, a cobertura de 98,5%, o site no ar e as releases. Falta só a assinatura do professor" |
-| 0:40–1:00 | (fala) | "A lição que levamos é a L05: **testes junto com cada requisito, CI e deploy desde a primeira semana**. Por isso os defeitos apareceram cedo e chegamos aqui com o sistema estável. Obrigado, ficamos à disposição para perguntas" |
-
-**Passagem do bloco 7:** o Lucas fecha a gestão com "Para terminar, o Matheus mostra como outra pessoa assume o projeto".
-
 ## Perguntas prováveis e quem precisa saber responder
 
 Todos devem saber todas. A coluna "Base" aponta onde está a resposta preparada.
@@ -112,7 +83,7 @@ Todos devem saber todas. A coluna "Base" aponta onde está a resposta preparada.
 
 - [x] **Lucas:** linha do tempo U1–U7 (Ficha 1) e fichas do Caderno de Dinâmicas (#32, PR #99); A10 com as mudanças M05 a M12, aceite e lições (#40, PR #109)
 - [x] **Matheus:** roteiro de retomada (#39, PR #108)
-- [ ] **Matheus:** ensaiar a fala do bloco 8 (encerramento)
+- [ ] **Matheus:** ensaiar o bloco 8 (encerramento)
 - [x] **Pedro:** design publicado na v1.1.0 (02/12)
 - [ ] **Pedro:** dados de demonstração preparados na véspera, em produção e no PostgreSQL local (bloqueio de almoço, cliente sem agendamento futuro); ensaiar a demo local (`runserver`) no notebook que vai para a sala
 - [ ] **Todos:** ler as notas DEC do MemorySmith e as 8 ADRs; ensaiar a demo da v1.1.0 (as telas mudaram); ensaio cruzado em 06/12 (#42), em que cada um apresenta a parte de outro, com o banco de perguntas em [`ensaio-cruzado.md`](ensaio-cruzado.md)
