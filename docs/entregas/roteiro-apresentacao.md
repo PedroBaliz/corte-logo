@@ -112,7 +112,7 @@ Todos devem saber todas. A coluna "Base" aponta onde está a resposta preparada.
 
 - [x] **Lucas:** linha do tempo U1–U7 (Ficha 1) e fichas do Caderno de Dinâmicas (#32, PR #99); A10 com as mudanças M05 a M12, aceite e lições (#40, PR #109)
 - [x] **Matheus:** roteiro de retomada (#39, PR #108)
-- [ ] **Matheus:** ensaiar a fala do bloco 8 (encerramento), que agora é só dele
+- [ ] **Matheus:** ensaiar a fala do bloco 8 (encerramento)
 - [x] **Pedro:** design publicado na v1.1.0 (02/12)
 - [ ] **Pedro:** dados de demonstração preparados na véspera, em produção e no PostgreSQL local (bloqueio de almoço, cliente sem agendamento futuro); ensaiar a demo local (`runserver`) no notebook que vai para a sala
 - [ ] **Todos:** ler as notas DEC do MemorySmith e as 8 ADRs; ensaiar a demo da v1.1.0 (as telas mudaram); ensaio cruzado em 06/12 (#42), em que cada um apresenta a parte de outro, com o banco de perguntas em [`ensaio-cruzado.md`](ensaio-cruzado.md)
