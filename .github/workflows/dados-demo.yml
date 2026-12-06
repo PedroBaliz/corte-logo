@@ -1,0 +1,38 @@
+name: Dados da demo
+
+# Rodado à mão (Actions → Dados da demo → Run workflow) na véspera da defesa.
+# Monta horário, barbeiros, serviços, contas e a agenda do dia no banco de produção.
+# A senha das contas vem do secret DEMO_SENHA e não aparece no log.
+on:
+  workflow_dispatch:
+    inputs:
+      data:
+        description: "Dia da demo (AAAA-MM-DD). Vazio = amanhã."
+        required: false
+        default: ""
+
+jobs:
+  dados-demo:
+    runs-on: ubuntu-latest
+    env:
+      DATABASE_URL: ${{ secrets.DATABASE_URL_PRODUCAO }}
+      SECRET_KEY: ${{ secrets.SECRET_KEY_PRODUCAO }}
+      DEMO_SENHA: ${{ secrets.DEMO_SENHA }}
+      DEBUG: "false"
+      DATA: ${{ inputs.data }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.txt
+      - name: Instalar dependências
+        run: pip install -r requirements.txt
+      - name: Montar a barbearia de demonstração
+        run: |
+          if [ -n "$DATA" ]; then
+            python src/manage.py dados_demo --data "$DATA"
+          else
+            python src/manage.py dados_demo
+          fi
