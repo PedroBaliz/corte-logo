@@ -34,6 +34,7 @@
 A demo usa a **v1.1.0**, com a identidade Corte Logo. As telas mudaram em relação à v1.0.0: quem ensaiou antes de 02/12 precisa ensaiar de novo.
 
 **Preparar antes (na véspera, em produção):**
+- rodar o workflow **Dados da demo** (Actions → Dados da demo → *Run workflow*, data `2026-12-07`). Ele monta o horário (segunda a sábado), 3 barbeiros, 8 serviços, as contas de demonstração (senha no secret `DEMO_SENHA`) e a agenda do dia com almoço bloqueado. No plano B, rodar o mesmo comando local: `python src/manage.py dados_demo --data 2026-12-07`;
 - uma aba logada como **cliente** e outra, em janela anônima, como **barbeiro**. As senhas ficam com o Pedro e **não vão para slides nem para este documento**;
 - o barbeiro com pelo menos 2 serviços ativos e **um bloqueio de almoço hoje**, para a linha do tempo mostrar o bloqueio listrado;
 - o cliente **sem agendamento futuro**, para o "Horário confirmado" aparecer limpo na demo;
