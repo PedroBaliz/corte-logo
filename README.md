@@ -84,6 +84,7 @@ Decisões de projeto e de escopo:
 ## Documentação
 
 - [Configuração do ambiente](docs/ambiente.md) — como rodar, variáveis, CI, deploy na Vercel
+- [Roteiro de retomada](docs/retomada.md) — como outra pessoa assume o projeto: o que ler, onde mexer, acessos e pendências
 - [Entrega da IT1 – Jornada e planejamento](docs/entregas/IT1-jornada-e-planejamento.md) — resumo da fase e mapa dos artefatos
 - [Plano de gestão A01–A12](docs/gestao/) — TAP, EAP, cronograma, RACI, riscos (Kit de Artefatos preenchido)
 - [BPMN do processo (To-Be)](docs/bpmn/)

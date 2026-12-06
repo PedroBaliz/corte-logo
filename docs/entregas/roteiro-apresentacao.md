@@ -88,7 +88,7 @@ Todos devem saber todas. A coluna "Base" aponta onde está a resposta preparada.
 | Por que incremental e não cascata? | `docs/modelo-de-desenvolvimento.md`; nota "DEC – Modelo de desenvolvimento" |
 | Como é medida a cobertura? Por que 98% se a meta era 60%? | Issue #35; RNF04 é o piso, e cada critério de aceitação vira teste |
 | Qual o caminho crítico? Que risco quase aconteceu? | `docs/gestao/README.md` (A04 e A07) |
-| Como outra pessoa assume o sistema amanhã? | README, `docs/ambiente.md`, ADRs e roteiro de retomada (#39) |
+| Como outra pessoa assume o sistema amanhã? | README, `docs/ambiente.md`, ADRs e [roteiro de retomada](../retomada.md) (#39) |
 | O RF11 saiu, mas agora tem um botão "Confirmar horário". Não é contraditório? | Não: o RF11 era o **barbeiro** confirmar depois (o cliente ficava sem resposta). O botão é o **cliente** revisar o que escolheu antes de gravar, uma prevenção de erro (Nielsen, *10 Usability Heuristics*, 1994, heurística 5). Ao confirmar, o horário já é dele (ADR 0006) |
 | Por que mudar o visual depois da entrega final? Isso não é mudança de escopo? | Não mudou requisito, URL nem dado: só a apresentação. Por isso é *minor* (v1.1.0), pelo Versionamento Semântico. Registrado no CHANGELOG e no A10 |
 | Como vocês decidiram as cores e garantiram que dá para ler? | Cores medidas na logo (`docs/marca/`); contraste conferido pelo nível AA da WCAG 2.1 (4,5:1 para texto). Por isso o texto dourado é mais escuro (`#8A6100`) e o botão dourado tem texto azul-marinho |
