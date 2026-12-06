@@ -27,9 +27,9 @@ Esta página resume o plano para leitura rápida no GitHub. Base: SOMMERVILLE, *
 | A07 | Riscos | ✅ 7 riscos, cada um com dono e indicador |
 | A08 | Comunicação | ✅ 7 fluxos |
 | A09 | Status e EVM | 🔄 Valor planejado definido. Valor agregado e custo real são preenchidos toda sexta |
-| A10 | Mudanças | 🔄 3 registradas (M01 e M03 aprovadas, M02 adiada) |
-| A11 | Aceite | ⏳ Checklist pronto. É usado no encerramento (IT3) |
-| A12 | Lições aprendidas | 🔄 4 lições da IT1 |
+| A10 | Mudanças | ✅ 12 registradas (M01 a M12): 11 aprovadas e implementadas, M02 não implementada |
+| A11 | Aceite | ✅ Checklist verificado em 06/12 com evidências. Falta a assinatura do professor (07/12) |
+| A12 | Lições aprendidas | ✅ 8 lições no resumo (L01 a L08), da IT1 à IT3. O kit tem 9: as 2 da revisão de artefatos da IT1 (BPMN e bcrypt) e as L01–L03 e L05–L08 |
 
 ## A01 · TAP (resumo)
 
@@ -94,6 +94,25 @@ O cronograma também está no [GitHub Projects](https://github.com/users/PedroBa
 
 Equipe de 3 pessoas → 6 vias de comunicação (n × (n − 1)): tamanho adequado (Sommerville, p. 627).
 
+## A10 · Registro de mudanças
+
+Toda mudança de escopo, nome ou plano passou por aqui antes de entrar no quadro (Sommerville, 25.3, p. 709–711). As que mudam requisito também têm ADR.
+
+| ID | Data | Mudança | Impacto | Decisão | Evidência |
+|---|---|---|---|---|---|
+| M01 | 25/11 | Hash de senha bcrypt no modelo de dados (alinhar ao RNF02) | Só documentação | Aprovada | PR #22 |
+| M02 | 25/11 | Registrar falta do cliente (*no-show*) como novo requisito | +1 dia no agendamento | Adiada e **não implementada** na v1 (trabalho futuro). O número RF19 foi reaproveitado na M06 | — |
+| M03 | 25/11 | Apresentação única em 07/12: cronograma comprimido de 18/12 para 06/12 | Sem folga (R1); Should mantidos | Aprovada | A04 e GitHub Projects |
+| M04 | 25/11 | Hospedagem passa do Railway para a Vercel, com PostgreSQL Neon | Configuração; sem impacto de prazo | Aprovada | ADR 0002, PR #44 |
+| M05 | 28/11 | **RF11 retirado:** o agendamento nasce confirmado. O RF15 deixa de ser e-mail (*Could*) e vira aviso no painel do barbeiro (*Should*) | Menos uma tela; o cliente não fica sem resposta | Aprovada | ADR 0006, PRs #69 e #70 |
+| M06 | 28/11 | **RF19 novo:** o barbeiro agenda para quem pediu pelo WhatsApp, com ou sem conta | Nova tela; mesma trava contra reserva dupla | Aprovada | ADR 0007, PR #68 |
+| M07 | 28/11 | **RF20 novo:** o barbeiro cancela, e o cliente vê "Cancelado pelo barbeiro"; bloqueios aparecem na agenda | Nova ação no painel | Aprovada | ADR 0006, PR #72 |
+| M08 | 30/11 | **RF16 e RF17 pelo Django Admin**, e o cadastro público de barbeiro é fechado | Sem telas novas; mais seguro | Aprovada | ADR 0008, PRs #73 e #74 |
+| M09 | 01–02/12 | Troca de nome: Barbearia Agendamento → BarberBook (01/12) → **Corte Logo** (02/12), no repositório, na Vercel e na documentação | Só nome e logo; URLs antigas continuam | Aprovada | PRs #81, #85 e #86 |
+| M10 | 02/12 | **Identidade visual da v1.1.0**, com o passo "Confirmar horário" antes de gravar o agendamento | Sem mudar requisito, URL nem dado (*minor*) | Aprovada | Release v1.1.0, PRs #91 a #95 |
+| M11 | 02/12 | Contingência do R5 **sem vídeo**: a apresentação é ao vivo, e o plano B é a demo local ensaiada | Atualiza A07 e roteiro | Aprovada | PR #97 |
+| M12 | 04/12 | Tela inicial: "Como agendar" no lugar dos serviços em destaque | Só a tela inicial; sem nova release | Aprovada | #102, PR #103 |
+
 # Aceite do Projeto (A11) e Lições Aprendidas (A12)
 
 * **Projeto:** Corte Logo
@@ -108,26 +127,26 @@ Equipe de 3 pessoas → 6 vias de comunicação (n × (n − 1)): tamanho adequa
 Critérios verificados para aprovação da versão `v1.0.0` conforme o Termo de Abertura (A01):
 
 ### 1.1 Escopo Funcional (11 Requisitos *Must Have*)
-- [ ] **RF01** — Cadastro de cliente com nome, e-mail válido e senha (hash).
-- [ ] **RF02** — Login de cliente com autenticação e sessão ativa.
-- [ ] **RF03** — Login de barbeiro com redirecionamento ao painel profissional.
-- [ ] **RF04** — Cadastro de barbeiro com nome e especialidade.
-- [ ] **RF05** — Consulta de horários disponíveis por barbeiro e data (respeitando duração do serviço e expediente).
-- [ ] **RF06** — Criação de agendamento sem permitir conflito/duplicidade de horário.
-- [ ] **RF07** — Cancelamento de agendamento pelo cliente com liberação imediata do horário.
-- [ ] **RF09** — Visualização da agenda diária cronológica pelo barbeiro.
-- [ ] **RF12** — Cadastro e gestão de serviços pelo barbeiro (nome, preço e duração).
-- [ ] **RF13** — Listagem pública de serviços disponíveis com preços.
-- [ ] **RF18** — Configuração do horário de funcionamento da barbearia (dias da semana, abertura e fechamento) pelo admin.
+- [x] **RF01** — Cadastro de cliente com nome, e-mail válido e senha (hash). Teste: `tests/test_cadastro_cliente.py`.
+- [x] **RF02** — Login de cliente com autenticação e sessão ativa. Teste: `tests/test_login_cliente.py`.
+- [x] **RF03** — Login de barbeiro com redirecionamento ao painel profissional. Teste: `tests/test_login_barbeiro.py`.
+- [x] **RF04** — Cadastro de barbeiro com nome e especialidade. Teste: `tests/test_cadastro_barbeiro.py`.
+- [x] **RF05** — Consulta de horários disponíveis por barbeiro e data (respeitando duração do serviço e expediente). Teste: `tests/test_listar_horarios.py`.
+- [x] **RF06** — Criação de agendamento sem permitir conflito/duplicidade de horário. Teste: `tests/test_criar_agendamento.py`.
+- [x] **RF07** — Cancelamento de agendamento pelo cliente com liberação imediata do horário. Teste: `tests/test_cancelar_agendamento.py`.
+- [x] **RF09** — Visualização da agenda diária cronológica pelo barbeiro. Teste: `tests/test_agenda_barbeiro.py`.
+- [x] **RF12** — Cadastro e gestão de serviços pelo barbeiro (nome, preço e duração). Teste: `tests/test_cadastro_servico.py`.
+- [x] **RF13** — Listagem pública de serviços disponíveis com preços. Teste: `tests/test_listar_servicos.py`.
+- [x] **RF18** — Configuração do horário de funcionamento da barbearia (dias da semana, abertura e fechamento) pelo admin. Teste: `tests/test_horario_funcionamento.py`.
 
 ### 1.2 Critérios Técnicos, Qualidade e Documentação
-- [ ] **Cobertura de Testes:** Suíte automatizada executando via CI com cobertura **≥ 60%** (meta A01 / Issue #35).
-- [ ] **Deploy e Release:** Aplicação publicada em ambiente público funcional (PostgreSQL + Django) com tag **`v1.0.0`** (Issue #38).
-- [ ] **Rastreabilidade e Documentação:** Plano de gestão (`A01–A12`), BPMN, UML, protótipo (9 telas) e Handover (`README.md`, ADRs e [roteiro de retomada](../retomada.md)) atualizados em `docs/` (Issue #39).
+- [x] **Cobertura de Testes:** Suíte automatizada executando via CI com cobertura **≥ 60%** (meta A01 / Issue #35). Conferido em 06/12: **318 testes, 98,51%**.
+- [x] **Deploy e Release:** Aplicação publicada em ambiente público funcional (PostgreSQL + Django) com tag **`v1.0.0`** (Issue #38). <https://corte-logo.vercel.app> no ar em 06/12 (`/saude/` responde banco ok); releases `v1.0.0` (30/11) e `v1.1.0` (02/12).
+- [x] **Rastreabilidade e Documentação:** Plano de gestão (`A01–A12`), BPMN, UML, protótipo (9 telas) e Handover (`README.md`, ADRs e [roteiro de retomada](../retomada.md)) atualizados em `docs/` (Issue #39, PR #108).
 - [ ] **Ensaio Cruzado:** Validação realizada entre os 3 integrantes (Lucas, Matheus e Pedro) em 06/12/2026 garantindo que todos dominam o fluxo completo para a defesa (Issue #42).
 
 ### 1.3 Termo de Aceite
-* **Status do Aceite:** *(Preencher em 06/12/2026: Aprovado / Aprovado com ressalvas)*
+* **Status do Aceite:** **Pronto para aceite.** Os 11 *Must*, a cobertura, o deploy, a release e a documentação foram conferidos em 06/12/2026. Falta o ensaio cruzado (06/12) e a assinatura do professor (07/12).
 * **Validado por (GP):** Lucas Agra — Data: `06/12/2026`
 * **Aprovador (Patrocinador / Professor):** ___________________________ — Data: `07/12/2026`
 
@@ -135,7 +154,7 @@ Critérios verificados para aprovação da versão `v1.0.0` conforme o Termo de 
 
 ## 2. Registro de Lições Aprendidas (A12)
 
-Consolidado das 4 lições iniciais da IT1 somadas às práticas de construção e entrega (IT2 e IT3):
+Consolidado das 4 lições iniciais da IT1 somadas às práticas de construção e entrega (IT2 e IT3), num total de 8:
 
 | ID | Fase | Categoria | O que aconteceu (Situação) | Impacto no Projeto | Ação / Recomendação para Futuros Projetos |
 | :--- | :---: | :--- | :--- | :--- | :--- |
@@ -145,6 +164,8 @@ Consolidado das 4 lições iniciais da IT1 somadas às práticas de construção
 | **L04** | IT1 | Prototipação | A criação inicial de 5 telas no Figma seguida do complemento das 4 telas restantes padronizou a interface antes da implementação. | Agilizou a construção dos templates HTML e garantiu consistência visual entre perfis (Cliente, Barbeiro, Admin). | Validar o fluxo completo de ponta a ponta no protótipo antes de dividir as telas para codificação. |
 | **L05** | IT2 | Engenharia / Qualidade | Implementação paralela de testes automatizados junto com os requisitos *Must* e deploy antecipado (Risco R5). | Permitiu detectar falhas de integração cedo e garantiu estabilidade antes da véspera da defesa. | Configurar CI e ambiente de deploy já na primeira iteração, sem deixar infraestrutura para o final. |
 | **L06** | IT3 | Equipe / Entrega | Revisão cruzada de Pull Requests e ensaio geral da apresentação entre os 3 integrantes (mitigação do Risco R2). | Garantiu que GP, Analista e Dev dominassem tanto a gestão quanto o funcionamento técnico do sistema. | Exigir revisão de código por outro membro da equipe em todo PR e realizar ensaio técnico antes da entrega final. |
+| **L07** | IT2–IT3 | Ferramentas / IA | O Claude (assistente de IA) foi usado para rascunhar testes a partir dos critérios de aceitação, sugerir casos de borda, montar os testes de concorrência e diagnosticar o teste instável (#75). | Mais testes em menos tempo (318, 98,5%), sem abrir mão da revisão: cada teste foi conferido, e o CI decide o merge. | Usar IA com critério de aceitação claro na entrada e prova na saída (tirar a trava e ver o teste falhar); declarar o uso nos commits. |
+| **L08** | IT3 | Escopo / Comunicação | O nome mudou duas vezes (BarberBook em 01/12, Corte Logo em 02/12) e a identidade visual veio depois da v1.0.0. | Retrabalho em repositório, Vercel, documentação e kit (M09 e M10), mas sem mexer em requisito. | Fechar nome e identidade na IT1, junto com o protótipo, e registrar no A10 qualquer mudança mesmo quando não é de requisito. |
 
 # Linha do Tempo (U1–U7), Fichas do Caderno de Dinâmicas e Roteiro de Defesa
 
