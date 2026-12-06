@@ -66,7 +66,7 @@ Material para o ensaio da issue #42. A rubrica (C8) avalia se **todos respondem 
 
 | # | Pergunta | Resposta curta | Onde está |
 |---|---|---|---|
-| 5.1 | Quantos testes e qual a cobertura? | 318 testes e 98,5% de cobertura, medidos pelo pytest-cov no GitHub Actions. O piso do RNF04 é 60% e o CI falha abaixo disso | Aba Actions; issue #35 |
+| 5.1 | Quantos testes e qual a cobertura? | 318 testes e 99% de cobertura, medidos pelo pytest-cov no GitHub Actions. O piso do RNF04 é 60% e o CI falha abaixo disso | Aba Actions; issue #35 |
 | 5.2 | Por que 98% se a meta era 60%? | Porque cada critério de aceitação virou pelo menos um teste. A cobertura alta é consequência, não meta | Issue #35 |
 | 5.3 | Como testaram a concorrência? | Três testes com threads reais no PostgreSQL: dois clientes no mesmo horário, barbeiro contra cliente e bloqueio contra agendamento. Sem a trava, o primeiro deu `['gravado', 'gravado']`; com ela, `['gravado', 'recusado']` | `test_criar_agendamento.py`, `test_agendar_pelo_barbeiro.py`, `test_bloquear_horario.py`; ADR 0004 |
 | 5.4 | Defeitos foram registrados? | Sim, como issues ou dentro do PR que os achou. Ex.: a #82 (tela inicial ainda dizia "Em construção", label `bug`) e o teste instável corrigido no PR #75 | Issues com label `bug`; PR #75 |

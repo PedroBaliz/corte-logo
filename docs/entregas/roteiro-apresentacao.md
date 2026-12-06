@@ -20,7 +20,7 @@
 | 3 | Processo e requisitos | 2 min 30 | Matheus | C2 | BPMN to-be (`docs/bpmn/`), histórias com critérios de aceitação nas issues, backlog MoSCoW no GitHub Projects e **mudanças de escopo com ADR** (RF11 retirado; RF19 e RF20 novos). **Abrir a ADR 0006** ao falar do RF11: é a prova de que a mudança foi registrada com o motivo |
 | 4 | Projeto do sistema | 2 min | Matheus | C3 | Arquitetura e UML (`docs/arquitetura/`), modelo de dados, protótipo no Figma (`docs/prototipo/`). **Citar as ADRs de arquitetura** junto de cada escolha: 0001 (Django), 0002 (Vercel), 0004 (trava contra reserva dupla) e 0005 (regras em `services.py`) |
 | 5 | **Demo ao vivo** | 4 min | Pedro | C4 | Roteiro da demo abaixo. Abrir dizendo "esta é a v1.1.0, a 7ª release" |
-| 6 | Qualidade | 2 min | Pedro | C5 | CI verde no PR, **318 testes, 98,5% de cobertura**, os 3 testes de concorrência, o teste instável achado e corrigido (#75), **como o Claude (IA) ajudou nos testes** e os testes de interface com dados extremos (v1.1.0) |
+| 6 | Qualidade | 2 min | Pedro | C5 | CI verde no PR, **318 testes, 99% de cobertura**, os 3 testes de concorrência, o teste instável achado e corrigido (#75), **como o Claude (IA) ajudou nos testes** e os testes de interface com dados extremos (v1.1.0) |
 | 7 | Gestão | 2 min | Lucas | C6 | Kit A01–A12, caminho crítico, riscos com dono, EVM, Kanban ligado aos PRs e registro de mudanças (A10) |
 | 8 | Encerramento | 1 min | Matheus | C7 | Como outra pessoa assume o projeto: README e [roteiro de retomada](../retomada.md) (#39); aceite e uma lição aprendida (#40); frase final |
 | | **Total** | **17 min 30** | | | Sobram 2 min 30 de folga até os 20 |
