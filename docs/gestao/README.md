@@ -140,7 +140,7 @@ Critérios verificados para aprovação da versão `v1.0.0` conforme o Termo de 
 - [x] **RF18** — Configuração do horário de funcionamento da barbearia (dias da semana, abertura e fechamento) pelo admin. Teste: `tests/test_horario_funcionamento.py`.
 
 ### 1.2 Critérios Técnicos, Qualidade e Documentação
-- [x] **Cobertura de Testes:** Suíte automatizada executando via CI com cobertura **≥ 60%** (meta A01 / Issue #35). Conferido em 06/12: **318 testes, 98,51%**.
+- [x] **Cobertura de Testes:** Suíte automatizada executando via CI com cobertura **≥ 60%** (meta A01 / Issue #35). Conferido em 06/12: **318 testes, 99,04%**.
 - [x] **Deploy e Release:** Aplicação publicada em ambiente público funcional (PostgreSQL + Django) com tag **`v1.0.0`** (Issue #38). <https://corte-logo.vercel.app> no ar em 06/12 (`/saude/` responde banco ok); releases `v1.0.0` (30/11) e `v1.1.0` (02/12).
 - [x] **Rastreabilidade e Documentação:** Plano de gestão (`A01–A12`), BPMN, UML, protótipo (9 telas) e Handover (`README.md`, ADRs e [roteiro de retomada](../retomada.md)) atualizados em `docs/` (Issue #39, PR #108).
 - [ ] **Ensaio Cruzado:** Validação realizada entre os 3 integrantes (Lucas, Matheus e Pedro) em 06/12/2026 garantindo que todos dominam o fluxo completo para a defesa (Issue #42).
@@ -164,7 +164,7 @@ Consolidado das 4 lições iniciais da IT1 somadas às práticas de construção
 | **L04** | IT1 | Prototipação | A criação inicial de 5 telas no Figma seguida do complemento das 4 telas restantes padronizou a interface antes da implementação. | Agilizou a construção dos templates HTML e garantiu consistência visual entre perfis (Cliente, Barbeiro, Admin). | Validar o fluxo completo de ponta a ponta no protótipo antes de dividir as telas para codificação. |
 | **L05** | IT2 | Engenharia / Qualidade | Implementação paralela de testes automatizados junto com os requisitos *Must* e deploy antecipado (Risco R5). | Permitiu detectar falhas de integração cedo e garantiu estabilidade antes da véspera da defesa. | Configurar CI e ambiente de deploy já na primeira iteração, sem deixar infraestrutura para o final. |
 | **L06** | IT3 | Equipe / Entrega | Revisão cruzada de Pull Requests e ensaio geral da apresentação entre os 3 integrantes (mitigação do Risco R2). | Garantiu que GP, Analista e Dev dominassem tanto a gestão quanto o funcionamento técnico do sistema. | Exigir revisão de código por outro membro da equipe em todo PR e realizar ensaio técnico antes da entrega final. |
-| **L07** | IT2–IT3 | Ferramentas / IA | O Claude (assistente de IA) foi usado para rascunhar testes a partir dos critérios de aceitação, sugerir casos de borda, montar os testes de concorrência e diagnosticar o teste instável (#75). | Mais testes em menos tempo (318, 98,5%), sem abrir mão da revisão: cada teste foi conferido, e o CI decide o merge. | Usar IA com critério de aceitação claro na entrada e prova na saída (tirar a trava e ver o teste falhar); declarar o uso nos commits. |
+| **L07** | IT2–IT3 | Ferramentas / IA | O Claude (assistente de IA) foi usado para rascunhar testes a partir dos critérios de aceitação, sugerir casos de borda, montar os testes de concorrência e diagnosticar o teste instável (#75). | Mais testes em menos tempo (318, 99%), sem abrir mão da revisão: cada teste foi conferido, e o CI decide o merge. | Usar IA com critério de aceitação claro na entrada e prova na saída (tirar a trava e ver o teste falhar); declarar o uso nos commits. |
 | **L08** | IT3 | Escopo / Comunicação | O nome mudou duas vezes (BarberBook em 01/12, Corte Logo em 02/12) e a identidade visual veio depois da v1.0.0. | Retrabalho em repositório, Vercel, documentação e kit (M09 e M10), mas sem mexer em requisito. | Fechar nome e identidade na IT1, junto com o protótipo, e registrar no A10 qualquer mudança mesmo quando não é de requisito. |
 
 # Linha do Tempo (U1–U7), Fichas do Caderno de Dinâmicas e Roteiro de Defesa
@@ -199,7 +199,7 @@ Mapeamento ponta a ponta da experiência dos perfis (**Cliente**, **Barbeiro** e
 * **Problema:** Barbearias de pequeno e médio porte perdem tempo interrompendo cortes para responder mensagens no WhatsApp, sofrem com choques de horário e têm alta taxa de horários ociosos por cancelamentos não registrados.
 * **Solução (Corte Logo):** Plataforma web responsiva onde o cliente visualiza serviços e horários reais disponíveis e agenda de forma autônoma, enquanto o barbeiro controla sua agenda diária e o admin gerencia o funcionamento da unidade.
 * **Meta SMART (A01):** Publicar até **07/12/2026** a versão `v1.0.0` em link público contendo os **11 requisitos Must Have**, cobertura de testes automatizados **≥ 60%** e documentação completa de engenharia e gestão.
-* **Resultado:** meta cumprida antes do prazo. A `v1.0.0 · MVP` saiu em 30/11 com os 11 *Must* e os *Should*, e a `v1.1.0 · Identidade e experiência` em 02/12. São **318 testes e 98,5% de cobertura**.
+* **Resultado:** meta cumprida antes do prazo. A `v1.0.0 · MVP` saiu em 30/11 com os 11 *Must* e os *Should*, e a `v1.1.0 · Identidade e experiência` em 02/12. São **318 testes e 99% de cobertura**.
 * **Fora de Escopo (v1.0):** Pagamento online, fila de espera em tempo real, sistema de avaliação/estrelas, aplicativo mobile nativo e suporte multi-barbearias.
 
 ### Ficha 2 — Backlog Priorizado (MoSCoW) e Critérios de Aceitação
@@ -216,7 +216,7 @@ Mapeamento ponta a ponta da experiência dos perfis (**Cliente**, **Barbeiro** e
 ### Ficha 3 — Rastreabilidade (Jornada × Processo × Arquitetura × Testes)
 * **Processo (BPMN To-Be):** 3 raias (*Cliente, Sistema Corte Logo, Barbeiro*) cobrindo desde a consulta de disponibilidade (`U4`) até a atualização da agenda (`U7`).
 * **Stack Tecnológica:** Python + Django + PostgreSQL (com fallback/demo local ensaiada sem dependência de CDN externa — mitigação do Risco R5).
-* **Garantia de Qualidade:** Cada requisito *Must* possui critérios de aceitação testáveis (Dado/Quando/Então) vinculados à suíte automatizada. O piso do RNF04 é `≥ 60%`, e a suíte atual tem **318 testes e 98,5%**, com 3 testes de concorrência real.
+* **Garantia de Qualidade:** Cada requisito *Must* possui critérios de aceitação testáveis (Dado/Quando/Então) vinculados à suíte automatizada. O piso do RNF04 é `≥ 60%`, e a suíte atual tem **318 testes e 99%**, com 3 testes de concorrência real.
 
 ---
 
@@ -231,6 +231,6 @@ Como as entregas **IT1, IT2 e IT3** foram unificadas na defesa final de **07/12/
 | 3 | Processo e requisitos: BPMN, MoSCoW e mudanças de escopo com ADR (ADR 0006 aberta) | 2 min 30 | **Matheus (Analista)** | C2 |
 | 4 | Projeto do sistema: arquitetura, UML, modelo de dados e protótipo, com as ADRs de arquitetura | 2 min | **Matheus (Analista)** | C3 |
 | 5 | **Demo ao vivo da `v1.1.0`** no link público (plano B: demo local ensaiada, Risco R5) | 4 min | **Pedro (Dev)** | C4 |
-| 6 | Qualidade: CI, 318 testes, 98,5%, testes de concorrência e uso do Claude (IA) nos testes | 2 min | **Pedro (Dev)** | C5 |
+| 6 | Qualidade: CI, 318 testes, 99%, testes de concorrência e uso do Claude (IA) nos testes | 2 min | **Pedro (Dev)** | C5 |
 | 7 | Gestão: Kit `A01–A12`, riscos, Kanban e registro de mudanças (A10) | 2 min | **Lucas (GP)** | C6 |
 | 8 | Encerramento: README e handover (`#39`), aceite (`A11`) e uma lição (`L01–L08`) | 1 min | **Matheus (Analista)** | C7 |

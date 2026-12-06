@@ -2,7 +2,7 @@
 
 Este roteiro é para quem vai **assumir o Corte Logo** sem ter participado do projeto: um novo integrante, outra equipe ou o próprio cliente. Ele diz em que ordem ler, como subir o sistema, onde mexer em cada coisa e o que fica pendente. Atende ao handover da issue #39 (EAP 6.2, critério C7).
 
-> **Em uma frase:** é um monolito Django com PostgreSQL. As regras de agendamento ficam em `src/agendamentos/services.py`, tudo é testado (318 testes, 98,5% de cobertura), e cada merge na `main` com o CI verde já vai para produção na Vercel.
+> **Em uma frase:** é um monolito Django com PostgreSQL. As regras de agendamento ficam em `src/agendamentos/services.py`, tudo é testado (318 testes, 99% de cobertura), e cada merge na `main` com o CI verde já vai para produção na Vercel.
 
 ## 1. O que ler, em ordem (cerca de 1 hora)
 
