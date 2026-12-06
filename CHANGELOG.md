@@ -15,6 +15,7 @@ Documentação e gestão para a defesa de 07/12, e um ajuste na tela inicial.
 
 ### Alterado
 
+- **Encerramento da apresentação só com o Matheus** (bloco 8, 1 min), com fala pronta no roteiro, no plano de gestão e no slide 10.
 - **Fala do bloco de Qualidade** no roteiro (2 min), incluindo como o Claude (IA) ajudou nos testes, e a pergunta correspondente no roteiro e no banco do ensaio. A apresentação passa a 17 min 30.
 - **Roteiro da apresentação:** releases e ADRs saem do encerramento e aparecem junto do que provam (releases nos blocos 2 e 5, ADRs nos blocos 3 e 4). O encerramento cai para 1 min, e a apresentação para 17 min.
 - **Tela inicial: "Como agendar" no lugar dos serviços em destaque** (#102). A seção com 3 cartões e um botão "Agendar" em cada saiu, porque disputava atenção com o botão principal e repetia a vitrine. No lugar dela entra "Como agendar": os 3 passos e uma faixa azul-marinho com "Ver horários livres". A tela inicial não consulta mais o banco.
