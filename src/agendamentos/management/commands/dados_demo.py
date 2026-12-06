@@ -54,6 +54,9 @@ BARBEIROS_EXTRAS = [
     },
 ]
 
+# Dono da barbearia para o /admin/ (RF16, RF17); só é criado com DEMO_SENHA definida.
+ADMIN = {"nome": "Dono da Barbearia", "email": "admin@example.com", "telefone": "(61) 95555-0001"}
+
 CLIENTES = [
     {"nome": "Mariana Costa", "email": "cliente@example.com", "telefone": "(61) 97777-2001"},
     {"nome": "João Pereira", "email": "joao@example.com", "telefone": "(61) 97777-2002"},
@@ -97,6 +100,7 @@ class Command(BaseCommand):
             self._servicos(principal, SERVICOS_PRINCIPAL)
             extras = [self._barbeiro_extra(dados) for dados in BARBEIROS_EXTRAS]
             clientes = [self._conta(dados, Usuario.Papel.CLIENTE) for dados in CLIENTES]
+            self._admin()
             self._historico(principal, clientes[0], dia)
         # A agenda do dia passa pelas regras do sistema (RF19), cada uma com a sua trava.
         self._agenda(principal, extras, dia)
@@ -133,6 +137,14 @@ class Command(BaseCommand):
         usuario.save()
         self.stdout.write(f"Conta {'criada' if criado else 'já existia'}: {usuario.email} ({papel}).")
         return usuario
+
+    def _admin(self):
+        if not self.senha:
+            self.stdout.write(self.style.WARNING("Admin de demonstração não criado: falta DEMO_SENHA."))
+            return
+        usuario = self._conta(ADMIN, Usuario.Papel.ADMIN)
+        usuario.is_staff = usuario.is_superuser = True
+        usuario.save()
 
     def _barbeiro_extra(self, dados):
         usuario = self._conta(dados, Usuario.Papel.BARBEIRO)
