@@ -233,4 +233,4 @@ Como as entregas **IT1, IT2 e IT3** foram unificadas na defesa final de **07/12/
 | 5 | **Demo ao vivo da `v1.1.0`** no link público (plano B: demo local ensaiada, Risco R5) | 4 min | **Pedro (Dev)** | C4 |
 | 6 | Qualidade: CI, 318 testes, 98,5%, testes de concorrência e uso do Claude (IA) nos testes | 2 min | **Pedro (Dev)** | C5 |
 | 7 | Gestão: Kit `A01–A12`, riscos, Kanban e registro de mudanças (A10) | 2 min | **Lucas (GP)** | C6 |
-| 8 | Encerramento: README e handover (`#39`), aceite (`A11`) e uma lição (`L01–L06`) | 1 min | **Pedro e Matheus** | C7 |
+| 8 | Encerramento: README e handover (`#39`), aceite (`A11`) e uma lição (`L01–L08`) | 1 min | **Matheus (Analista)** | C7 |

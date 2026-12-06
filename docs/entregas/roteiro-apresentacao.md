@@ -22,7 +22,7 @@
 | 5 | **Demo ao vivo** | 4 min | Pedro | C4 | Roteiro da demo abaixo. Abrir dizendo "esta é a v1.1.0, a 7ª release" |
 | 6 | Qualidade | 2 min | Pedro | C5 | CI verde no PR, **318 testes, 98,5% de cobertura**, os 3 testes de concorrência, o teste instável achado e corrigido (#75), **como o Claude (IA) ajudou nos testes** e os testes de interface com dados extremos (v1.1.0). Fala completa abaixo |
 | 7 | Gestão | 2 min | Lucas | C6 | Kit A01–A12, caminho crítico, riscos com dono, EVM, Kanban ligado aos PRs e registro de mudanças (A10) |
-| 8 | Encerramento | 1 min | Pedro e Matheus | C7 | Como outra pessoa assume o projeto: README (20 s) e roteiro de retomada (#39); aceite e uma lição aprendida (#40); frase final |
+| 8 | Encerramento | 1 min | Matheus | C7 | Como outra pessoa assume o projeto: README e [roteiro de retomada](../retomada.md) (#39); aceite e uma lição aprendida (#40); frase final. Fala completa abaixo |
 | | **Total** | **17 min 30** | | | Sobram 2 min 30 de folga até os 20 |
 
 **Releases e ADRs não ficam para o final** (ajuste de 04/12): cada ADR aparece junto da decisão que registra (blocos 3 e 4) e as releases aparecem na rastreabilidade e na demo (blocos 2 e 5). O C7 continua coberto, e o encerramento fica curto.
@@ -73,6 +73,18 @@ A demo usa a **v1.1.0**, com a identidade Corte Logo. As telas mudaram em relaç
 
 **Se faltar tempo:** corte os dados extremos (1:45–2:00). A concorrência e o Claude ficam.
 
+## Fala do bloco 8 · Encerramento (1 min, Matheus)
+
+**Abas abertas antes:** o README, o `docs/retomada.md` e o checklist de aceite (A11) em `docs/gestao/README.md`.
+
+| Tempo | Tela | O que dizer |
+|---|---|---|
+| 0:00–0:20 | README e `docs/retomada.md` | "Se outra pessoa assumir amanhã, ela começa pelo README e pelo **roteiro de retomada**: o que ler, como subir o sistema no primeiro dia, onde mexer em cada coisa, os acessos e o que ficou pendente. As decisões estão nas 8 ADRs" |
+| 0:20–0:40 | Checklist de aceite (A11) | "No aceite, conferimos os 11 *Must*, cada um com o seu teste, a cobertura de 98,5%, o site no ar e as releases. Falta só a assinatura do professor" |
+| 0:40–1:00 | (fala) | "A lição que levamos é a L05: **testes junto com cada requisito, CI e deploy desde a primeira semana**. Por isso os defeitos apareceram cedo e chegamos aqui com o sistema estável. Obrigado, ficamos à disposição para perguntas" |
+
+**Passagem do bloco 7:** o Lucas fecha a gestão com "Para terminar, o Matheus mostra como outra pessoa assume o projeto".
+
 ## Perguntas prováveis e quem precisa saber responder
 
 Todos devem saber todas. A coluna "Base" aponta onde está a resposta preparada.
@@ -98,8 +110,9 @@ Todos devem saber todas. A coluna "Base" aponta onde está a resposta preparada.
 
 ## Checklist até 07/12
 
-- [ ] **Lucas:** linha do tempo U1–U7 (Ficha 1) e fichas do Caderno de Dinâmicas (#32); A10 com as mudanças de 28/11, 30/11, 01/12 e 02/12 (troca de nome e o passo de confirmação no agendar da v1.1.0); aceite e lições (#40)
-- [ ] **Matheus:** roteiro de retomada (#39); revisar o UML atualizado (PR #79)
+- [x] **Lucas:** linha do tempo U1–U7 (Ficha 1) e fichas do Caderno de Dinâmicas (#32, PR #99); A10 com as mudanças M05 a M12, aceite e lições (#40, PR #109)
+- [x] **Matheus:** roteiro de retomada (#39, PR #108)
+- [ ] **Matheus:** ensaiar a fala do bloco 8 (encerramento), que agora é só dele
 - [x] **Pedro:** design publicado na v1.1.0 (02/12)
 - [ ] **Pedro:** dados de demonstração preparados na véspera, em produção e no PostgreSQL local (bloqueio de almoço, cliente sem agendamento futuro); ensaiar a demo local (`runserver`) no notebook que vai para a sala
 - [ ] **Todos:** ler as notas DEC do MemorySmith e as 8 ADRs; ensaiar a demo da v1.1.0 (as telas mudaram); ensaio cruzado em 06/12 (#42), em que cada um apresenta a parte de outro, com o banco de perguntas em [`ensaio-cruzado.md`](ensaio-cruzado.md)
