@@ -20,7 +20,8 @@ addopts = "--cov=src --cov-report=term-missing"
 filterwarnings = ["ignore:No directory at:UserWarning"]
 
 [tool.coverage.run]
-omit = ["src/manage.py", "src/config/asgi.py", "src/config/wsgi.py", "*/migrations/*"]
+# O dados_demo só prepara a demonstração da defesa; não é funcionalidade do sistema.
+omit = ["src/manage.py", "src/config/asgi.py", "src/config/wsgi.py", "*/migrations/*", "*/management/*"]
 
 [tool.coverage.report]
 # RNF04: cobertura mínima de 60%
