@@ -123,7 +123,7 @@ Critérios verificados para aprovação da versão `v1.0.0` conforme o Termo de 
 ### 1.2 Critérios Técnicos, Qualidade e Documentação
 - [ ] **Cobertura de Testes:** Suíte automatizada executando via CI com cobertura **≥ 60%** (meta A01 / Issue #35).
 - [ ] **Deploy e Release:** Aplicação publicada em ambiente público funcional (PostgreSQL + Django) com tag **`v1.0.0`** (Issue #38).
-- [ ] **Rastreabilidade e Documentação:** Plano de gestão (`A01–A12`), BPMN, UML, protótipo (9 telas) e Handover (`README.md`, ADRs e roteiro de retomada) atualizados em `docs/` (Issue #39).
+- [ ] **Rastreabilidade e Documentação:** Plano de gestão (`A01–A12`), BPMN, UML, protótipo (9 telas) e Handover (`README.md`, ADRs e [roteiro de retomada](../retomada.md)) atualizados em `docs/` (Issue #39).
 - [ ] **Ensaio Cruzado:** Validação realizada entre os 3 integrantes (Lucas, Matheus e Pedro) em 06/12/2026 garantindo que todos dominam o fluxo completo para a defesa (Issue #42).
 
 ### 1.3 Termo de Aceite
