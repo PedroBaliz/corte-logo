@@ -4,7 +4,9 @@
 
 | | |
 |---|---|
-| **Disciplina** | Engenharia de Software · Projeto Integrador Ciclo 2 · CEUB · Turma B · 2026/2 |
+| **Disciplina** | Engenharia de Software · Ciência da Computação · Projeto Integrador Ciclo 2 · CEUB · Turma B · 2026/2 |
+| **Professor** | Uender Amaral |
+| **Opção** | B · Projeto pessoal (problema real de barbearias pequenas) |
 | **Equipe** | Lucas Agra (GP) · Matheus Mota (Analista) · Pedro Henrique Baliza Ramos (Dev) |
 | **Apresentação** | 07/12/2026, ao vivo, com arguição individual |
 | **Versão entregue** | [v1.1.0 · Identidade e experiência](https://github.com/PedroBaliz/corte-logo/releases/tag/v1.1.0) (02/12/2026) |
@@ -110,7 +112,11 @@ A matriz de rastreabilidade completa (problema → BPMN → requisito → modelo
 
 As ADRs seguem o formato de Nygard (2011) e ficam em `docs/adr/`.
 
-## 6. Implementação (C4)
+## 6. Ambiente, implementação e versionamento (C4)
+
+- **Ambiente reproduzível por terceiros:** `requirements.txt` e `pyproject.toml` com versões fixas, `.env.example` com as variáveis, PostgreSQL local (ADR 0003) e o passo a passo em `README.md` e `docs/ambiente.md` (seção 9).
+- **Versionamento:** repositório único no GitHub, com cada entrega feita numa branch e integrada por pull request com merge commit, o que preserva o histórico de cada branch. Os PRs citam a issue que resolvem (`Closes #N`), o que move o card no Kanban.
+- **MVP funcionando:** os 11 *Must* e 7 *Should* em produção em <https://corte-logo.vercel.app>, demonstrados ao vivo na defesa.
 
 | Perfil | O que faz | Telas |
 |---|---|---|
@@ -126,6 +132,7 @@ A regra mais crítica do sistema, a de que ninguém agenda o mesmo horário, é 
 - **Integração contínua:** a cada pull request, o GitHub Actions roda lint (ruff), checagem de migrations, os testes contra PostgreSQL e o GitGuardian. Sem CI verde, nada entra na `main`.
 - **Um teste por critério:** cada critério *Dado/Quando/Então* das issues virou pelo menos um teste.
 - **Concorrência:** três testes disparam duas threads reais, cada uma com sua conexão: dois clientes no mesmo horário, barbeiro contra cliente e bloqueio contra agendamento. Sem a trava, o teste gravou dois agendamentos no mesmo horário; com a trava, um grava e o outro é recusado.
+- **Defeitos registrados:** a issue #82 (tela inicial ainda dizia "Em construção") foi aberta com o rótulo `bug` e corrigida por PR.
 - **Defeito encontrado pelos testes (PR #75):** um teste dos avisos falhava de forma intermitente porque o relógio do Windows tem resolução de cerca de 15 ms e dois eventos empatavam na ordenação. A correção passou a ordenar pelo horário do atendimento.
 - **Telas com dados extremos:** nome longo, lista vazia e dia cheio, e um teste garante que nenhuma página carrega arquivo de fora, o que permite rodar a demo localmente.
 
@@ -135,7 +142,7 @@ A regra mais crítica do sistema, a de que ninguém agenda o mesmo horário, é 
 | Cobertura | 99,04% |
 | Piso exigido pelo CI (RNF04) | 60% |
 
-## 8. Gestão (C6)
+## 8. Gerenciamento do Projeto Integrador (C6)
 
 O plano completo está no Kit de Artefatos (`docs/gestao/Kit_Artefatos_GP_CorteLogo.xlsx`), resumido em `docs/gestao/README.md`.
 
@@ -148,11 +155,15 @@ O plano completo está no Kit de Artefatos (`docs/gestao/Kit_Artefatos_GP_CorteL
 | A10 Mudanças (M01 a M12) | 11 aprovadas e implementadas; M02 adiada |
 | A11 Aceite · A12 Lições (L01 a L08) | Concluídos; aceite aguardando assinatura |
 
+**Abordagem:** iterativa e incremental, com Kanban no GitHub Projects ligado ao repositório. O maior risco técnico, o cálculo de horários livres, só aparece com o código rodando; por isso os *Must* vieram primeiro, com teste, e o deploy saiu já na primeira semana (`docs/modelo-de-desenvolvimento.md`).
+
+**Caminho crítico (A04):** stack e modelo de dados → ambiente Django → cadastros → agendamento → marco IT2 → *Should* e defeitos → deploy e release → marco IT3 → defesa. Sem folga, o que está registrado como o risco R1.
+
 **Riscos principais:** R1 prazo curto com *Must* e *Should* (Alto), R2 código concentrado em um integrante (Alto), R3 regra de horários mais complexa que o previsto (Alto) e R5 deploy falhar na véspera (Alto, com demo local ensaiada como contingência).
 
 **Mudanças mais relevantes:** retirada do RF11 (M05), criação do RF19 e do RF20 (M06, M07), RF16 e RF17 pelo Django Admin (M08), troca de nome para Corte Logo (M09) e identidade visual da v1.1.0 (M10).
 
-## 9. Sustentação e entrega (C7)
+## 9. Sustentação e encerramento (C7)
 
 - **Deploy contínuo:** cada merge na `main` publica na Vercel, e o job `migrations-producao` aplica as migrations no banco de produção.
 - **Versionamento semântico:** 7 releases com tag, notas e `CHANGELOG.md`.
@@ -169,7 +180,26 @@ python src/manage.py runserver
 pytest
 ```
 
-## 10. Lições aprendidas
+## 10. Apresentação e defesa (C8)
+
+A apresentação foi feita em 07/12/2026, ao vivo, em cerca de 17 minutos e meio, com os três integrantes: problema e jornada (Lucas), processo, requisitos e projeto (Matheus), demo da v1.1.0 e qualidade (Pedro), gestão (Lucas) e encerramento (Matheus), seguida da arguição individual.
+
+Para que todos respondessem sobre qualquer parte, a equipe fez um ensaio cruzado com um banco de 46 perguntas, com cada resposta ligada à evidência e a autor e obra (`docs/entregas/ensaio-cruzado.md`). As decisões foram justificadas com as referências da seção 14: por exemplo, Sommerville para o modelo de processo e a equipe de 3, o Manifesto Ágil para a mudança do RF11, Nygard para as ADRs e Nielsen para o passo "Confirmar horário".
+
+## 11. Checklist de entrega
+
+| Item do enunciado | Evidência |
+|---|---|
+| Repositório único com código, `docs/` e README | <https://github.com/PedroBaliz/corte-logo> |
+| Processo em BPMN | `docs/bpmn/` |
+| Mapa de requisitos e backlog priorizado | Issues com MoSCoW e critérios; GitHub Projects |
+| Arquitetura, modelo de dados, UML e protótipo | `docs/arquitetura/`, `docs/modelo-de-dados.md`, `docs/prototipo/` |
+| Suíte de testes no pipeline e defeitos registrados | GitHub Actions; 318 testes, 99,04%; issue #82 e PR #75 |
+| Plano Simplificado (A01 a A12) e Kanban atualizado | `docs/gestao/`; GitHub Projects |
+| Release, roteiro de retomada e lições | Releases v0.1.0 a v1.1.0; `docs/retomada.md`; A12 |
+| Fichas do Caderno de Dinâmicas (1 a 10) | Síntese das Fichas 1 a 3 em `docs/gestao/README.md`; o conteúdo das demais está nos artefatos correspondentes (release, retomada, ADRs, lições) |
+
+## 12. Lições aprendidas
 
 | ID | Lição |
 |---|---|
@@ -182,7 +212,7 @@ pytest
 | L07 | Assistente de IA (Claude) usado para rascunhar testes a partir dos critérios, com revisão da equipe e uso declarado nos commits |
 | L08 | Fechar nome e identidade visual na primeira iteração |
 
-## 11. Termo de aceite (A11)
+## 13. Termo de aceite (A11)
 
 Os 11 requisitos *Must*, a cobertura de testes, o sistema no ar, as releases e a documentação foram conferidos em 06/12/2026. A apresentação final ocorreu em 07/12/2026.
 
@@ -191,7 +221,7 @@ Os 11 requisitos *Must*, a cobertura de testes, o sistema no ar, as releases e a
 | **Validado por (GP)** | Lucas Agra · 06/12/2026 |
 | **Aprovado por (Professor)** | ______________________________ · Data: ____/____/2026 |
 
-## 12. Referências
+## 14. Referências
 
 - SOMMERVILLE, I. *Engenharia de Software*. 10. ed. São Paulo: Pearson, 2018.
 - BECK, K. et al. *Manifesto para Desenvolvimento Ágil de Software*, 2001.
